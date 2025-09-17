@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth animations */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Markdown Styles */
+.prose {
+  @apply text-gray-800;
+}
+
+.prose h1 {
+  @apply text-2xl font-bold text-gray-900 mt-6 mb-4;
+}
+
+.prose h2 {
+  @apply text-xl font-bold text-gray-900 mt-6 mb-3;
+}
+
+.prose h3 {
+  @apply text-lg font-semibold text-gray-800 mt-4 mb-2;
+}
+
+.prose p {
+  @apply mb-3 leading-relaxed;
+}
+
+.prose strong {
+  @apply font-semibold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose code {
+  @apply bg-gray-100 px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-gray-100 p-3 rounded-md overflow-x-auto my-3;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose ul {
+  @apply list-disc list-inside mb-3;
+}
+
+.prose li {
+  @apply mb-1;
+}
+
+.prose table {
+  @apply border-collapse border border-gray-300 my-4 w-full;
+}
+
+.prose th {
+  @apply border border-gray-300 px-3 py-2 text-left bg-gray-50 font-semibold;
+}
+
+.prose td {
+  @apply border border-gray-300 px-3 py-2;
+}
+
+.prose tr:nth-child(even) {
+  @apply bg-gray-50;
+}
+
+.prose tr:hover {
+  @apply bg-blue-50;
+}
+
+/* Chat message markdown styles */
+.chat-prose {
+  @apply text-sm leading-relaxed;
+}
+
+.chat-prose h1, .chat-prose h2, .chat-prose h3 {
+  @apply text-gray-900 font-semibold;
+}
+
+.chat-prose table {
+  @apply text-xs border-collapse border border-gray-300 my-2 w-full;
+}
+
+.chat-prose th {
+  @apply px-2 py-1 border border-gray-300 text-left bg-gray-50 font-semibold text-xs;
+}
+
+.chat-prose td {
+  @apply px-2 py-1 border border-gray-300 text-xs;
+}
+
+.chat-prose tr:nth-child(even) {
+  @apply bg-gray-50;
+}
+
+.chat-prose tr:hover {
+  @apply bg-blue-50;
+}
+
+/* Fast Refresh Button Fixes */
+button, a, [role="button"] {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Ensure navigation elements are always clickable during Fast Refresh */
+[data-fast-refresh] button,
+[data-fast-refresh] a,
+[data-fast-refresh] [role="button"] {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Prevent Fast Refresh from blocking interactions */
+.__next-hot-reload {
+  pointer-events: none !important;
+}
+
+.__next-hot-reload * {
+  pointer-events: none !important;
+}
